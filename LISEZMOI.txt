@@ -1,0 +1,4 @@
+DASHBOARD ADMIN ARES
+1) Bots.Business : créez /admin-event et /admin_token (fichiers dans COMMANDES_BOT.zip), mettez à jour /mes_liens, /reseller_add et /ssh-event.
+2) Telegram : /admin_token (votre mot de passe), puis /mes_liens (LIEN 3).
+3) Collez le LIEN 3 dans config.js, puis déposez ce dossier sur Netlify (app.netlify.com/drop).
