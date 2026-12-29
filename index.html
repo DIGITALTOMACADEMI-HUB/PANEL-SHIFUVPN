@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0b1f">
 <meta name="robots" content="noindex,nofollow">
-<title>ARES Admin</title>
+<title>SHIFU VPN Admin</title>
 <link rel="icon" href="favicon.png">
 <style>
 :root{--bg:#060712;--bg2:#121420;--card:#161926;--line:rgba(255,255,255,.08);--tx:#f3f3fb;--mu:#8d91b5;--v:#6c6cf0;--b:#4da6ff;--ok:#30c48d;--wa:#ffb020;--er:#ff6584;--r:20px}
@@ -125,6 +125,15 @@ nav button.t .bd{margin-left:auto;font-size:11px;background:rgba(52,211,153,.18)
 .av{color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+:root{--bg:#0c1618;--bg2:#112023;--card:#15262a;--line:#27403f;--tx:#eef5f2;--mu:#91aca8;--v:#e0a526;--b:#35a793;--r:10px}
+:root[data-theme="light"]{--bg:#f1f5f4;--bg2:#fff;--card:#fff;--line:#d5e2df;--tx:#10262a;--mu:#587572;--v:#e0a526;--shadow:none}
+.aur{display:none}
+.btn:not(.g):not(.d){background:var(--v);color:#1b1402;box-shadow:none}
+nav{display:flex!important;align-items:center}nav>.t{flex:1;min-width:0}nav>#fab{flex:none;background:var(--v);color:#1b1402}
+.v2{padding:18px;display:grid;gap:8px;max-width:560px}
+.v2 input,.v2 select,.v2 textarea{width:100%;padding:11px;background:var(--bg2);border:1px solid var(--line);border-radius:8px}
+</style>
 </head>
 <body>
 <div class="aur"></div>
@@ -146,7 +155,7 @@ nav button.t .bd{margin-left:auto;font-size:11px;background:rgba(52,211,153,.18)
       <circle cx="250" cy="170" r="10" fill="url(#g1)"/>
     </svg>
     <h1>Votre VPN, <b>géré simplement</b><br>en un seul endroit</h1>
-    <p class="sub">Revendeurs, clés, serveurs et consommation — tout votre réseau ARES VPN, depuis un seul tableau de bord.</p>
+    <p class="sub">Revendeurs, clés, serveurs et consommation — tout votre réseau SHIFU VPN, depuis un seul tableau de bord.</p>
     <button class="btn w" id="go">Commencer</button>
     <a class="hlink" href="javascript:void(0)" id="wareq2">Token perdu ? <b>Demandez-le sur Telegram</b></a>
   </div>
@@ -154,7 +163,7 @@ nav button.t .bd{margin-left:auto;font-size:11px;background:rgba(52,211,153,.18)
 <section id="login" class="hide">
   <form class="lbox glass" id="lf" autocomplete="off">
     <div class="logo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="M13 7.2 9.4 12.6h2.8L11 16.8l4-5.6h-2.6z" fill="#fff" stroke="none"/></svg></div>
-    <h1>ARES ADMIN</h1>
+    <h1>SHIFU VPN</h1>
     <p class="sub">Espace propriétaire · accès sécurisé</p>
     <label for="tk">Token admin</label>
     <input id="tk" type="password" placeholder="Collez votre token" autocomplete="off" required>
@@ -169,6 +178,7 @@ nav button.t .bd{margin-left:auto;font-size:11px;background:rgba(52,211,153,.18)
     <button class="t" data-p="res"><span data-ic="brief"></span>Revendeurs</button>
     <button id="fab"><span data-ic="plus"></span></button>
     <button class="t" data-p="keys"><span data-ic="key"></span>Clés</button>
+    <button class="t" data-p="v2"><span data-ic="key"></span>V2Ray</button>
     <button class="t" data-p="notif"><span data-ic="bell"></span>Notifs<span class="bd hide" id="bdn2">0</span></button>
   </nav>
   <main id="main"></main>
@@ -191,8 +201,8 @@ function ic(n,s){return '<svg class="ic" width="'+(s||18)+'" height="'+(s||18)+'
 function fillIc(r){(r||document).querySelectorAll("[data-ic]").forEach(function(e){if(!e.firstChild)e.innerHTML=ic(e.dataset.ic,Number(e.dataset.s)||18)})}
 function storeL(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
 function rdL(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
-function setTheme(t){document.documentElement.setAttribute("data-theme",t);storeL("ares_adm_theme",t);var i=$("#tgi");if(i){i.dataset.ic=t==="light"?"moon":"sun";i.innerHTML=""}fillIc()}
-function initTheme(){var t=rdL("ares_adm_theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");setTheme(t)}
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);storeL("shifu_adm_theme",t);var i=$("#tgi");if(i){i.dataset.ic=t==="light"?"moon":"sun";i.innerHTML=""}fillIc()}
+function initTheme(){var t=rdL("shifu_adm_theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");setTheme(t)}
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function toast(m){var t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=""},2800)}
@@ -228,7 +238,7 @@ function setPage(p){
   cur=p;clearInterval(onT);
   document.querySelectorAll("nav .t[data-p]").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});
   var m=$("#main");m.innerHTML='<div class="empty">Chargement…</div>';
-  ({home:pHome,res:pRes,keys:pKeys,srv:pSrv,on:pOn,notif:pNotif})[p]().catch(function(e){m.innerHTML='<div class="empty glass" style="padding:30px">'+ic("alert",20)+' '+esc(e.message)+'</div>';if(e.code==="unauthorized")logout()});
+  ({home:pHome,res:pRes,keys:pKeys,srv:pSrv,on:pOn,notif:pNotif,v2:pV2})[p]().catch(function(e){m.innerHTML='<div class="empty glass" style="padding:30px">'+ic("alert",20)+' '+esc(e.message)+'</div>';if(e.code==="unauthorized")logout()});
 }
 function head(t,btn){return '<div class="top"><h2>'+t+'</h2>'+(btn||"")+'</div>'}
 
@@ -259,7 +269,7 @@ function pRes(){return call("admin_list_resellers").then(function(d){
   document.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){resAct(b.dataset.a,b.dataset.i)}});
 })}
 function findR(id){return cache.res.filter(function(r){return r.id===id})[0]}
-function accessMsg(r){return "Bonjour "+r.nom+", voici votre accès ARES VPN revendeur.\nLien du panel : "+location.origin+"/\nVotre clé : "+r.token+"\nGardez-la secrète."}
+function accessMsg(r){return "Bonjour "+r.nom+", voici votre accès SHIFU VPN revendeur.\nLien du panel : "+location.origin+"/\nVotre clé : "+r.token+"\nGardez-la secrète."}
 function showAccess(r){
   var m=modal('<h3>Accès de '+esc(r.nom)+'</h3><p class="sub" style="margin-bottom:10px">Donnez-lui ce lien et cette clé (c\'est son mot de passe).</p>'+
    '<label>Lien du panel</label><div class="mono glass" style="padding:11px">'+esc(location.origin)+'/</div><label>Clé du revendeur</label><div class="mono glass" style="padding:11px">'+esc(r.token)+'</div>'+
@@ -350,23 +360,45 @@ function srvForm(s){
    function(o){return call("admin_save_server",{id:s.id,nom:v(o,"n"),pays:v(o,"c"),host:v(o,"h"),port:Number(v(o,"p")),username:v(o,"u"),password:$("#pw",o).value,payload:$("#pl",o).value.trim()}).then(function(){toast("Serveur enregistré ✓");setPage("srv")})},"Enregistrer");
 }
 
+function pV2(){
+  function f(id,l,val){return '<label for="'+id+'">'+l+'</label><input id="'+id+'" value="'+(val||"")+'" autocomplete="off">'}
+  function sel(id,l,o){return '<label for="'+id+'">'+l+'</label><select id="'+id+'">'+o.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select>'}
+  $("#main").innerHTML='<div class="page">'+head("Liens V2Ray")+'<div class="v2 glass">'+
+   sel("pr","Protocole",[["vless","VLESS"],["vmess","VMess"],["trojan","Trojan"]])+f("nm","Nom du profil","SHIFU")+f("ad","Adresse de votre serveur")+f("po","Port","443")+
+   f("id","UUID (VLESS, VMess) ou mot de passe (Trojan)")+'<button class="btn g" id="gen">Générer un UUID</button>'+
+   sel("nt","Transport",[["ws","WebSocket"],["tcp","TCP"]])+sel("se","Sécurité",[["tls","TLS"],["none","Aucune"]])+
+   f("sn","SNI (vide = adresse)")+f("pa","Chemin WebSocket","/")+
+   '<button class="btn" id="mk">Créer le lien</button><textarea id="li" rows="5" readonly aria-label="Lien généré"></textarea><button class="btn g" id="cp">Copier le lien</button></div></div>';
+  $("#gen").onclick=function(){$("#id").value=crypto.randomUUID()};
+  $("#mk").onclick=function(){
+    function g(i){return $("#"+i).value.trim()}
+    var pr=g("pr"),ad=g("ad"),po=Number(g("po")),id=g("id"),nt=g("nt"),se=g("se"),sn=g("sn")||ad,pa=g("pa")||"/",nm=g("nm")||"SHIFU",l;
+    if(!ad||!id||!(po>0&&po<65536))return toast("Renseignez l’adresse, le port et l’identifiant.");
+    if(pr!=="trojan"&&!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))return toast("UUID invalide.");
+    if(pr==="vmess"){l="vmess://"+btoa(unescape(encodeURIComponent(JSON.stringify({v:"2",ps:nm,add:ad,port:String(po),id:id,aid:"0",scy:"auto",net:nt,type:"none",host:sn,path:pa,tls:se==="tls"?"tls":"",sni:sn}))))}
+    else{var q=new URLSearchParams({type:nt,security:se,sni:sn,host:sn,path:pa});if(pr==="vless")q.set("encryption","none");
+      l=pr+"://"+encodeURIComponent(id)+"@"+(ad.indexOf(":")>-1?"["+ad+"]":ad)+":"+po+"?"+q.toString().replace(/\+/g,"%20")+"#"+encodeURIComponent(nm)}
+    $("#li").value=l};
+  $("#cp").onclick=function(){var t=$("#li");if(!t.value)return toast("Créez d’abord le lien.");navigator.clipboard.writeText(t.value).then(function(){toast("Lien copié")},function(){t.select();toast("Copiez le texte sélectionné")})};
+  return Promise.resolve();
+}
 /* ---------- Session ---------- */
 function store(k,val){try{if(val===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,val)}catch(e){}}
 function load(k){try{return sessionStorage.getItem(k)||""}catch(e){return ""}}
 function enter(){fillIc();$("#hero").classList.add("hide");$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#tgb2").classList.remove("hide");setPage("home")}
-function logout(){TK="";store("ares_adm",null);$("#app").classList.add("hide");$("#login").classList.add("hide");$("#hero").classList.remove("hide");$("#tgb2").classList.add("hide");$("#tk").value=""}
+function logout(){TK="";store("shifu_adm",null);$("#app").classList.add("hide");$("#login").classList.add("hide");$("#hero").classList.remove("hide");$("#tgb2").classList.add("hide");$("#tk").value=""}
 $("#lf").addEventListener("submit",function(e){
   e.preventDefault();
   if(/COLLER_ICI/.test(URL_API)||!URL_API){$("#le").textContent="Lien manquant : renseignez admin/config.js.";return}
   TK=$("#tk").value.trim();$("#le").textContent="";
-  call("admin_overview").then(function(){store("ares_adm",TK);enter()},function(er){$("#le").textContent=er.message;TK=""});
+  call("admin_overview").then(function(){store("shifu_adm",TK);enter()},function(er){$("#le").textContent=er.message;TK=""});
 });
 document.querySelectorAll("nav .t[data-p]").forEach(function(b){b.addEventListener("click",function(){setPage(b.dataset.p)})});
 $("#tgb2").addEventListener("click",logout);$("#fab").addEventListener("click",newRes);
 initTheme();
 $("#tgb").addEventListener("click",function(){setTheme((document.documentElement.getAttribute("data-theme")||"dark")==="light"?"dark":"light")});
 $("#go").addEventListener("click",function(){$("#hero").classList.add("hide");$("#login").classList.remove("hide")});
-var saved=load("ares_adm");
+var saved=load("shifu_adm");
 if(saved&&URL_API&&!/COLLER_ICI/.test(URL_API)){TK=saved;call("admin_overview").then(enter,function(){logout()})}
 })();
 </script>
